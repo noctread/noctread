@@ -105,11 +105,22 @@ a logo. Chrome disables "Upload new package" while a review is pending.
 NoctRead collects no personal or browsing data. Preferences stay on the device /
 the browser's own sync and never reach a server.
 
-It makes exactly **one** network request, and only when the user asks for it: on
-**Activate**, `options.js` POSTs the license key the user typed to
-`LICENSE_API/validate`. Nothing else is sent with it — no page content, no URLs,
-no identifiers. There is no analytics or telemetry of any kind.
+It makes network requests in exactly two situations, both narrow:
 
-> Do not describe the extension as making "no network requests" — that was true
-> before the Pro licensing landed and is now false. `store/privacy.html` and the
-> `/privacy` page served by the Worker word this correctly; keep all three in sync.
+1. **Licence activation.** On **Activate**, `options.js` POSTs the license key the
+   user typed to `LICENSE_API/validate`. Nothing else goes with it — no page
+   content, no URLs, no identifiers.
+2. **Cross-origin stylesheets, dynamic engine only.** To recolour a page the
+   dynamic engine reads its stylesheets; CSSOM refuses to expose cross-origin
+   ones, so `background.js` re-requests that same URL — the page had already
+   loaded it. Cookies are omitted, only public `http(s)` origins are accepted
+   (loopback and private ranges are refused), the body is capped and the request
+   times out. The response is used solely to compute colours locally.
+
+There is no analytics or telemetry of any kind.
+
+> Do not describe the extension as making "no network requests", nor as making
+> "exactly one" — the first was true before Pro licensing landed, the second
+> before the dynamic engine shipped. Both are now false. `store/privacy.html` and
+> the `/privacy` page served by the Worker must say the same thing; keep all three
+> in sync.

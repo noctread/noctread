@@ -13,7 +13,7 @@
 </head>
 <body>
   <h1>NoctRead — Privacy Policy</h1>
-  <p class="muted">Last updated: 2026-07-27</p>
+  <p class="muted">Last updated: 2026-07-30</p>
 
   <p>NoctRead is a browser extension that applies dark/night themes and a reading
   mode to websites. We designed it to be private by default.</p>
@@ -34,9 +34,20 @@
   not receive your browsing data with it. Payments are processed by Stripe under
   their own privacy policy; we never see your full card details.</p>
 
+  <h2>Stylesheets used by the dynamic theme</h2>
+  <p>The Pro dynamic theme recolours a page by reading the stylesheets that page
+  already uses. When a stylesheet is served from another domain, your browser
+  blocks the page from reading its contents, so NoctRead requests that same
+  stylesheet URL itself. These requests are sent <strong>without cookies and
+  without any identifier</strong>, only to the server the page had already loaded
+  that stylesheet from, and only over public <code>http(s)</code> addresses. The
+  result is used solely to compute colours on your device. No new information
+  about you is created, and nothing is sent to us.</p>
+
   <h2>Permissions</h2>
   <p>NoctRead requests access to website content (<code>&lt;all_urls&gt;</code>)
-  solely to restyle pages locally in your browser. No page data leaves your
+  solely to restyle pages locally in your browser. Apart from the licence check
+  and the stylesheet requests described above, no page data leaves your
   device.</p>
 
   <h2>Contact</h2>

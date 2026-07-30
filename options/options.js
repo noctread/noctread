@@ -21,6 +21,50 @@ const BUY_URL = "https://buy.stripe.com/dRmdR9a3R0QKcLngl3co000"; // Stripe Paym
 
 const $ = (id) => document.getElementById(id);
 const t = (k, subs) => chrome.i18n.getMessage(k, subs);
+
+// A settings file is untrusted input — hand-edited, truncated, or written by a much
+// older version. Object.assign is shallow, so a `"schedule": null` in the file used to
+// replace the default object outright and every later render() threw on
+// cfg.schedule.enabled. And because the import saved BEFORE rendering, that broken
+// value was already in storage: the Options page then died on every open, with no way
+// to recover from the UI. So coerce every field to its expected type first.
+// Ranges match the popup sliders (brightness/contrast 50-150, sepia/grayscale 0-100).
+function numIn(v, min, max, dflt) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return dflt;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+function boolOr(v, dflt) { return typeof v === "boolean" ? v : dflt; }
+function timeOr(v, dflt) { return (typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v)) ? v : dflt; }
+function isPlainObject(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+
+function sanitizeCfg(data) {
+  const d = isPlainObject(data) ? data : {};
+  const s = isPlainObject(d.schedule) ? d.schedule : {};
+  const perSite = {};
+  if (isPlainObject(d.perSite)) {
+    for (const h of Object.keys(d.perSite)) if (h) perSite[h] = !!d.perSite[h];
+  }
+  return {
+    enabled: boolOr(d.enabled, DEFAULTS.enabled),
+    defaultOn: boolOr(d.defaultOn, DEFAULTS.defaultOn),
+    autoSkipDark: boolOr(d.autoSkipDark, DEFAULTS.autoSkipDark),
+    // Entitlement is never taken from a file; the caller re-earns it from the server.
+    pro: false,
+    licenseKey: "",
+    trialStart: numIn(d.trialStart, 0, Number.MAX_SAFE_INTEGER, DEFAULTS.trialStart),
+    brightness: numIn(d.brightness, 50, 150, DEFAULTS.brightness),
+    contrast: numIn(d.contrast, 50, 150, DEFAULTS.contrast),
+    sepia: numIn(d.sepia, 0, 100, DEFAULTS.sepia),
+    grayscale: numIn(d.grayscale, 0, 100, DEFAULTS.grayscale),
+    perSite,
+    schedule: {
+      enabled: boolOr(s.enabled, DEFAULTS.schedule.enabled),
+      from: timeOr(s.from, DEFAULTS.schedule.from),
+      to: timeOr(s.to, DEFAULTS.schedule.to)
+    }
+  };
+}
 const daysStr = (n) => n + " " + t(n === 1 ? "dayUnit" : "daysUnit");
 let cfg = { ...DEFAULTS };
 
@@ -78,13 +122,17 @@ function renderPro() {
   const card = document.getElementById("proCard");
   if (card) card.hidden = !PRO_ENABLED;
   if (!PRO_ENABLED) return;
+  // Guard every lookup: render() runs inside init(), so one missing element used to
+  // throw before any listener was attached and left the whole page inert.
   const badge = $("proBadge");
-  badge.textContent = cfg.pro ? t("badgePro") : (trialMsLeft() > 0 ? t("badgeTrial") : t("badgeFree"));
-  badge.className = "badge " + (cfg.pro || trialMsLeft() > 0 ? "on" : "off");
-  $("proLocked").hidden = cfg.pro;
-  $("proUnlocked").hidden = !cfg.pro;
-  $("licenseKey").value = cfg.licenseKey || "";
-  $("buyLink").href = BUY_URL;
+  if (badge) {
+    badge.textContent = cfg.pro ? t("badgePro") : (trialMsLeft() > 0 ? t("badgeTrial") : t("badgeFree"));
+    badge.className = "badge " + (cfg.pro || trialMsLeft() > 0 ? "on" : "off");
+  }
+  const locked = $("proLocked"); if (locked) locked.hidden = cfg.pro;
+  const unlocked = $("proUnlocked"); if (unlocked) unlocked.hidden = !cfg.pro;
+  const keyInput = $("licenseKey"); if (keyInput) keyInput.value = cfg.licenseKey || "";
+  const buy = $("buyLink"); if (buy) buy.href = BUY_URL;
 
   const tm = $("trialMsg");
   if (tm) {
@@ -147,11 +195,18 @@ async function init() {
 
   $("exportBtn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+    // Revoking synchronously right after click() can cancel the download before the
+    // browser has read the blob; and an anchor outside the document isn't clickable
+    // in every engine. Append, click, detach, then revoke on a later tick.
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = "noctread-settings.json";
+    a.style.display = "none";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(a.href);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   });
 
   $("importBtn").addEventListener("click", () => $("importFile").click());
@@ -166,13 +221,17 @@ async function init() {
         // otherwise be a shareable one-click unlock. Take the key the backup
         // carries (so a legitimate restore keeps working) but re-earn `pro` from
         // the license server. Offline restore lands on free until re-activated.
-        const importedKey = typeof data.licenseKey === "string" ? data.licenseKey.trim() : "";
-        delete data.pro; delete data.licenseKey;
-        cfg = Object.assign({}, DEFAULTS, data, { pro: false, licenseKey: importedKey });
+        const importedKey = (isPlainObject(data) && typeof data.licenseKey === "string")
+          ? data.licenseKey.trim() : "";
+        const next = sanitizeCfg(data);
+        next.licenseKey = importedKey;
         if (importedKey) {
-          try { cfg.pro = await checkLicense(importedKey); } catch (e) { cfg.pro = false; }
+          try { next.pro = await checkLicense(importedKey); } catch (e) { next.pro = false; }
         }
-        await save(); render();
+        // Render first: nothing reaches storage until we know the UI survives it.
+        cfg = next;
+        render();
+        await save();
       } catch (err) { alert(t("optInvalidFile")); }
     };
     reader.readAsText(file);
