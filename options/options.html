@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="options.css">
+  <title>NoctRead — Settings</title>
+</head>
+<body>
+  <main>
+    <h1><img src="../icons/icon48.png" width="28" height="28" alt=""> <span data-i18n="optTitle">NoctRead Settings</span></h1>
+
+    <section class="card">
+      <h2 data-i18n="optDefaults">Defaults</h2>
+      <label class="line">
+        <span data-i18n="optEnableNewSites">Enable on new sites by default</span>
+        <input type="checkbox" id="defaultOn">
+      </label>
+      <label class="line">
+        <span><span data-i18n="optSkipDark">Don't darken sites that are already dark</span><br><small style="color:var(--muted)" data-i18n="optSkipDarkHint">Recommended. Skips apps like Discord that ship their own dark theme.</small></span>
+        <input type="checkbox" id="autoSkipDark">
+      </label>
+      <div class="line">
+        <span><span data-i18n="optDynEngine">Dynamic theme engine</span><br><small style="color:var(--muted)" data-i18n="optDynEngineHint">Recolors pages instead of inverting them — the premium experience. Active during your free trial and with Pro; falls back to Filter mode afterward.</small></span>
+        <span id="dynStatus" class="badge">…</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optSchedule">Night schedule</h2>
+      <p class="hint" data-i18n="optScheduleHint">Automatically enable NoctRead only between these hours.</p>
+      <label class="line">
+        <span data-i18n="optEnableSchedule">Enable schedule</span>
+        <input type="checkbox" id="schedEnabled">
+      </label>
+      <div class="line">
+        <span data-i18n="optFrom">From</span><input type="time" id="schedFrom">
+        <span data-i18n="optTo">To</span><input type="time" id="schedTo">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optPerSite">Per-site overrides</h2>
+      <p class="hint" data-i18n="optPerSiteHint">Sites you explicitly turned on or off.</p>
+      <ul id="siteList" class="site-list"></ul>
+      <button id="clearSites" class="btn ghost" data-i18n="optClearOverrides">Clear all overrides</button>
+    </section>
+
+    <section class="card" id="proCard">
+      <h2>NoctRead Pro <span id="proBadge" class="badge off">Free</span></h2>
+      <p class="hint" data-i18n="optProHint">Pro unlocks the dynamic theme engine — true per-element recoloring that reads well on any site, instead of inverting the page. One key, all your browsers.</p>
+      <div id="proLocked">
+        <p id="trialMsg" class="hint" style="min-height:14px"></p>
+        <div class="line">
+          <input type="text" id="licenseKey" placeholder="Enter license key" data-i18n-placeholder="optLicensePlaceholder" style="flex:1;background:#0f131c;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;">
+          <button id="activateBtn" class="btn" data-i18n="optActivate">Activate</button>
+        </div>
+        <div class="line">
+          <a id="buyLink" class="btn ghost" href="#" target="_blank" rel="noopener" data-i18n="optGetPro">Get NoctRead Pro</a>
+          <span class="hint" data-i18n="optProPrice">$4.99 USD · one-time payment</span>
+        </div>
+        <p id="proMsg" class="hint" style="min-height:14px"></p>
+      </div>
+      <div id="proUnlocked" hidden>
+        <p class="hint" data-i18n="optProActive">✅ Pro is active on this browser. Thank you for supporting NoctRead!</p>
+        <button id="deactivateBtn" class="btn ghost" data-i18n="optRemoveLicense">Remove license</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optBackup">Backup</h2>
+      <div class="line">
+        <button id="exportBtn" class="btn" data-i18n="optExport">Export settings</button>
+        <button id="importBtn" class="btn" data-i18n="optImport">Import settings</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+    </section>
+
+    <p class="footer">NoctRead · <span id="version">v…</span> · <span data-i18n="optFooter">No data collected. Everything stays on your device / your browser sync.</span></p>
+  </main>
+  <script src="../i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "extName": {
+    "message": "NoctRead — Night Reader & Dark Mode"
+  },
+  "extDesc": {
+    "message": "Comfortable dark mode and warm night-reading themes for every website. Lightweight, private, no data collected."
+  },
+
+  "popupToggleGlobal": { "message": "Toggle globally" },
+  "popupThisPage": { "message": "this page" },
+  "popupEnableSite": { "message": "Enable this site" },
+  "popupDisableSite": { "message": "Disable this site" },
+  "popupReader": { "message": "📖 Reading Mode" },
+  "popupCtrlHint": { "message": "These sliders apply to Filter mode." },
+  "popupBrightness": { "message": "Brightness" },
+  "popupContrast": { "message": "Contrast" },
+  "popupWarmth": { "message": "Warmth" },
+  "popupGrayscale": { "message": "Grayscale" },
+  "popupReset": { "message": "Reset" },
+  "popupMoreSettings": { "message": "More settings" },
+  "popupTrialActive": {
+    "message": "🎁 Pro trial · $LEFT$ left",
+    "placeholders": { "left": { "content": "$1" } }
+  },
+  "popupTrialEnded": { "message": "Trial ended · Filter mode — upgrade in More settings" },
+
+  "dayUnit": { "message": "day" },
+  "daysUnit": { "message": "days" },
+
+  "cmdToggleGlobal": { "message": "Toggle NoctRead globally" },
+  "cmdToggleSite": { "message": "Toggle NoctRead on the current site" },
+  "cmdToggleReader": { "message": "Toggle Reading Mode on the current page" },
+  "ctxToggleSite": { "message": "Toggle NoctRead on this site" },
+  "ctxToggleGlobal": { "message": "Toggle NoctRead (all sites)" },
+
+  "optTitle": { "message": "NoctRead Settings" },
+  "optDefaults": { "message": "Defaults" },
+  "optEnableNewSites": { "message": "Enable on new sites by default" },
+  "optSkipDark": { "message": "Don't darken sites that are already dark" },
+  "optSkipDarkHint": { "message": "Recommended. Skips apps like Discord that ship their own dark theme." },
+  "optDynEngine": { "message": "Dynamic theme engine" },
+  "optDynEngineHint": { "message": "Recolors pages instead of inverting them — the premium experience. Active during your free trial and with Pro; falls back to Filter mode afterward." },
+  "optSchedule": { "message": "Night schedule" },
+  "optScheduleHint": { "message": "Automatically enable NoctRead only between these hours." },
+  "optEnableSchedule": { "message": "Enable schedule" },
+  "optFrom": { "message": "From" },
+  "optTo": { "message": "To" },
+  "optPerSite": { "message": "Per-site overrides" },
+  "optPerSiteHint": { "message": "Sites you explicitly turned on or off." },
+  "optClearOverrides": { "message": "Clear all overrides" },
+  "optNoOverrides": { "message": "No overrides yet." },
+  "optProHint": { "message": "Pro unlocks the dynamic theme engine — true per-element recoloring that reads well on any site, instead of inverting the page. One key, all your browsers." },
+  "optProPrice": { "message": "$$4.99 USD · one-time payment" },
+  "optLicensePlaceholder": { "message": "Enter license key" },
+  "optActivate": { "message": "Activate" },
+  "optGetPro": { "message": "Get NoctRead Pro" },
+  "optProActive": { "message": "✅ Pro is active on this browser. Thank you for supporting NoctRead!" },
+  "optRemoveLicense": { "message": "Remove license" },
+  "optBackup": { "message": "Backup" },
+  "optExport": { "message": "Export settings" },
+  "optImport": { "message": "Import settings" },
+  "optFooter": { "message": "No data collected. Everything stays on your device / your browser sync." },
+  "optInvalidFile": { "message": "Invalid settings file." },
+
+  "badgeFree": { "message": "Free" },
+  "badgePro": { "message": "Pro" },
+  "badgeTrial": { "message": "Trial" },
+  "badgeOn": { "message": "ON" },
+  "badgeOff": { "message": "OFF" },
+  "btnToggle": { "message": "Toggle" },
+  "btnRemove": { "message": "Remove" },
+
+  "dynStatusPro": { "message": "Pro ✓" },
+  "dynStatusTrial": {
+    "message": "Trial · $DAYS$d left",
+    "placeholders": { "days": { "content": "$1" } }
+  },
+  "dynStatusFilter": { "message": "Filter mode" },
+
+  "proMsgEnterKey": { "message": "Enter your license key." },
+  "proMsgChecking": { "message": "Checking…" },
+  "proMsgInvalid": { "message": "Invalid or expired key." },
+  "proMsgNetwork": { "message": "Couldn't reach the license server. Try again later." },
+  "optTrialActive": {
+    "message": "🎁 Free trial: $LEFT$ of the dynamic theme left. Upgrade any time to keep it.",
+    "placeholders": { "left": { "content": "$1" } }
+  },
+  "optTrialEnded": { "message": "Your free trial has ended — NoctRead is using the free Filter mode. Enter a license key or upgrade to restore the dynamic theme." },
+
+  "readerSmaller": { "message": "Smaller text" },
+  "readerLarger": { "message": "Larger text" },
+  "readerLineSpacing": { "message": "Line spacing" },
+  "readerColumnWidth": { "message": "Column width" },
+  "readerToggleFont": { "message": "Toggle font" },
+  "readerTheme": { "message": "Theme" },
+  "readerClose": { "message": "Close (Esc)" },
+  "readerCloseBtn": { "message": "✕ Close" },
+  "readerPaper": { "message": "Paper" },
+  "readerSepia": { "message": "Sepia" },
+  "readerNight": { "message": "Night" },
+  "readerNoArticle": { "message": "NoctRead: couldn't find a readable article on this page." },
+  "readerDefaultTitle": { "message": "Reading" }
+}

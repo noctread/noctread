@@ -1,0 +1,103 @@
+{
+  "extName": {
+    "message": "NoctRead — Mode Sombre et Lecture Nocturne"
+  },
+  "extDesc": {
+    "message": "Mode sombre confortable et thèmes chauds de lecture nocturne pour tous les sites web. Léger, privé et sans collecte de données."
+  },
+
+  "popupToggleGlobal": { "message": "Activer/désactiver partout" },
+  "popupThisPage": { "message": "cette page" },
+  "popupEnableSite": { "message": "Activer sur ce site" },
+  "popupDisableSite": { "message": "Désactiver sur ce site" },
+  "popupReader": { "message": "📖 Mode Lecture" },
+  "popupCtrlHint": { "message": "Ces réglages s'appliquent au mode Filtre." },
+  "popupBrightness": { "message": "Luminosité" },
+  "popupContrast": { "message": "Contraste" },
+  "popupWarmth": { "message": "Chaleur" },
+  "popupGrayscale": { "message": "Niveaux de gris" },
+  "popupReset": { "message": "Réinitialiser" },
+  "popupMoreSettings": { "message": "Plus de réglages" },
+  "popupTrialActive": {
+    "message": "🎁 Essai Pro · $LEFT$ restant",
+    "placeholders": { "left": { "content": "$1" } }
+  },
+  "popupTrialEnded": { "message": "Essai terminé · mode Filtre — passez à la version supérieure dans Plus de réglages" },
+
+  "dayUnit": { "message": "jour" },
+  "daysUnit": { "message": "jours" },
+
+  "cmdToggleGlobal": { "message": "Activer/désactiver NoctRead globalement" },
+  "cmdToggleSite": { "message": "Activer/désactiver NoctRead sur le site actuel" },
+  "cmdToggleReader": { "message": "Activer/désactiver le Mode Lecture sur la page actuelle" },
+  "ctxToggleSite": { "message": "Activer/désactiver NoctRead sur ce site" },
+  "ctxToggleGlobal": { "message": "Activer/désactiver NoctRead (tous les sites)" },
+
+  "optTitle": { "message": "Réglages de NoctRead" },
+  "optDefaults": { "message": "Valeurs par défaut" },
+  "optEnableNewSites": { "message": "Activer sur les nouveaux sites par défaut" },
+  "optSkipDark": { "message": "Ne pas assombrir les sites déjà sombres" },
+  "optSkipDarkHint": { "message": "Recommandé. Ignore les applis comme Discord qui ont déjà leur propre thème sombre." },
+  "optDynEngine": { "message": "Moteur de thème dynamique" },
+  "optDynEngineHint": { "message": "Recolore les pages au lieu de les inverser — l'expérience premium. Actif pendant votre essai gratuit et avec Pro ; revient au mode Filtre ensuite." },
+  "optSchedule": { "message": "Programmation nocturne" },
+  "optScheduleHint": { "message": "Active NoctRead automatiquement uniquement entre ces heures." },
+  "optEnableSchedule": { "message": "Activer la programmation" },
+  "optFrom": { "message": "De" },
+  "optTo": { "message": "À" },
+  "optPerSite": { "message": "Réglages par site" },
+  "optPerSiteHint": { "message": "Sites que vous avez activés ou désactivés manuellement." },
+  "optClearOverrides": { "message": "Effacer tous les réglages par site" },
+  "optNoOverrides": { "message": "Aucun réglage par site pour l'instant." },
+  "optProHint": { "message": "Pro débloque le moteur de thème dynamique : un vrai recoloriage élément par élément, lisible sur tous les sites, au lieu d'inverser la page. Une clé, tous vos navigateurs." },
+  "optProPrice": { "message": "$$4.99 USD · paiement unique" },
+  "optLicensePlaceholder": { "message": "Saisissez votre clé de licence" },
+  "optActivate": { "message": "Activer" },
+  "optGetPro": { "message": "Obtenir NoctRead Pro" },
+  "optProActive": { "message": "✅ Pro est actif sur ce navigateur. Merci de soutenir NoctRead !" },
+  "optRemoveLicense": { "message": "Supprimer la licence" },
+  "optBackup": { "message": "Sauvegarde" },
+  "optExport": { "message": "Exporter les réglages" },
+  "optImport": { "message": "Importer les réglages" },
+  "optFooter": { "message": "Aucune donnée collectée. Tout reste sur votre appareil / la synchronisation de votre navigateur." },
+  "optInvalidFile": { "message": "Fichier de réglages non valide." },
+
+  "badgeFree": { "message": "Gratuit" },
+  "badgePro": { "message": "Pro" },
+  "badgeTrial": { "message": "Essai" },
+  "badgeOn": { "message": "OUI" },
+  "badgeOff": { "message": "NON" },
+  "btnToggle": { "message": "Basculer" },
+  "btnRemove": { "message": "Supprimer" },
+
+  "dynStatusPro": { "message": "Pro ✓" },
+  "dynStatusTrial": {
+    "message": "Essai · $DAYS$ j restant",
+    "placeholders": { "days": { "content": "$1" } }
+  },
+  "dynStatusFilter": { "message": "Mode Filtre" },
+
+  "proMsgEnterKey": { "message": "Saisissez votre clé de licence." },
+  "proMsgChecking": { "message": "Vérification…" },
+  "proMsgInvalid": { "message": "Clé non valide ou expirée." },
+  "proMsgNetwork": { "message": "Impossible de joindre le serveur de licences. Réessayez plus tard." },
+  "optTrialActive": {
+    "message": "🎁 Essai gratuit : il vous reste $LEFT$ du thème dynamique. Passez à la version supérieure à tout moment pour le conserver.",
+    "placeholders": { "left": { "content": "$1" } }
+  },
+  "optTrialEnded": { "message": "Votre essai gratuit est terminé — NoctRead utilise le mode Filtre gratuit. Saisissez une clé de licence ou passez à la version supérieure pour restaurer le thème dynamique." },
+
+  "readerSmaller": { "message": "Texte plus petit" },
+  "readerLarger": { "message": "Texte plus grand" },
+  "readerLineSpacing": { "message": "Interligne" },
+  "readerColumnWidth": { "message": "Largeur de colonne" },
+  "readerToggleFont": { "message": "Changer de police" },
+  "readerTheme": { "message": "Thème" },
+  "readerClose": { "message": "Fermer (Échap)" },
+  "readerCloseBtn": { "message": "✕ Fermer" },
+  "readerPaper": { "message": "Papier" },
+  "readerSepia": { "message": "Sépia" },
+  "readerNight": { "message": "Nuit" },
+  "readerNoArticle": { "message": "NoctRead : impossible de trouver un article lisible sur cette page." },
+  "readerDefaultTitle": { "message": "Lecture" }
+}

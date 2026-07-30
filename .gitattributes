@@ -1,0 +1,4 @@
+# No tocar los finales de línea. Los archivos de la extensión se empaquetan
+# tal cual en store/*.zip y se verifican byte a byte contra el árbol; si Git
+# convirtiera LF a CRLF al hacer checkout, el zip dejaría de coincidir.
+* -text

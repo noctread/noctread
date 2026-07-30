@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NoctRead — Settings (mockup)</title>
+<style>
+  :root { --bg: #0f131c; --card: #181e2b; --text: #e8ecf4; --muted: #95a0b8; --accent: #f0c462; --accent2: #6ea8fe; --line: #2a3146; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Segoe UI", Tahoma, sans-serif; padding: 24px; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { display: flex; align-items: center; gap: 10px; font-size: 22px; margin-bottom: 18px; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: radial-gradient(circle at 62% 38%, #181e2b 0 46%, transparent 47%), linear-gradient(135deg, #f0c462, #e0a13a); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 15px; margin-bottom: 10px; }
+  .hint { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .line { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+  .line span { color: var(--muted); font-size: 13px; }
+  .line span.grow { flex: 1; color: var(--text); }
+  input[type="time"] { background: #0f131c; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-family: inherit; }
+  input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+  input[type="text"] { background: #0f131c; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font-family: inherit; }
+  .site-list { list-style: none; margin-bottom: 12px; }
+  .site-list li { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .site-list li .h { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+  .badge.on { background: rgba(110,168,254,.2); color: var(--accent2); }
+  .badge.off { background: rgba(150,160,184,.2); color: var(--muted); }
+  .btn { background: var(--accent2); color: #0b1220; border: 0; border-radius: 6px; padding: 7px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+  .btn.mini { padding: 3px 8px; font-size: 12px; background: #2a3146; color: var(--text); }
+  .footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+  <main>
+    <h1><span class="logo"></span> <span>NoctRead Settings</span></h1>
+
+    <section class="card">
+      <h2>Defaults</h2>
+      <label class="line">
+        <span class="grow">Enable on new sites by default</span>
+        <input type="checkbox" checked>
+      </label>
+      <label class="line">
+        <span class="grow">Don't darken sites that are already dark<br><small style="color:var(--muted)">Recommended. Skips apps like Discord that ship their own dark theme.</small></span>
+        <input type="checkbox" checked>
+      </label>
+      <div class="line">
+        <span class="grow">Dynamic theme engine<br><small style="color:var(--muted)">Recolors pages instead of inverting them — the premium experience. Active during your free trial and with Pro; falls back to Filter mode afterward.</small></span>
+        <span class="badge on">On</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Night schedule</h2>
+      <p class="hint">Automatically enable NoctRead only between these hours.</p>
+      <label class="line">
+        <span class="grow">Enable schedule</span>
+        <input type="checkbox" checked>
+      </label>
+      <div class="line">
+        <span>From</span><input type="time" value="20:00">
+        <span>To</span><input type="time" value="07:00">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Per-site overrides</h2>
+      <p class="hint">Sites you explicitly turned on or off.</p>
+      <ul class="site-list">
+        <li><span class="h">news.ycombinator.com</span><span class="badge on">On</span><button class="btn mini">Remove</button></li>
+        <li><span class="h">github.com</span><span class="badge off">Off</span><button class="btn mini">Remove</button></li>
+        <li><span class="h">figma.com</span><span class="badge off">Off</span><button class="btn mini">Remove</button></li>
+      </ul>
+      <button class="btn ghost">Clear all overrides</button>
+    </section>
+
+    <section class="card">
+      <h2>NoctRead Pro <span class="badge off">Trial</span></h2>
+      <p class="hint">Pro unlocks premium reader palettes, custom accent themes and profile sync. One key, all your browsers.</p>
+      <p class="hint" style="color:var(--accent)">🌙 12 days left in your free trial.</p>
+      <div class="line">
+        <input type="text" value="" placeholder="Enter license key" style="flex:1">
+        <button class="btn">Activate</button>
+      </div>
+      <div class="line"><a class="btn ghost">Get NoctRead Pro</a></div>
+    </section>
+
+    <section class="card">
+      <h2>Backup</h2>
+      <div class="line">
+        <button class="btn">Export settings</button>
+        <button class="btn">Import settings</button>
+      </div>
+    </section>
+
+    <p class="footer">NoctRead · v1.3.0 · No data collected. Everything stays on your device / your browser sync.</p>
+  </main>
+</body>
+</html>

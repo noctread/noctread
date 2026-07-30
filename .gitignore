@@ -1,0 +1,16 @@
+# --- Backend (repositorio PRIVADO aparte) ---
+# backend/ tiene su propio .git y su propio remoto. Se excluye aquí a propósito:
+# worker.js expone el formato de las claves de licencia, la lógica de validación
+# y la existencia de /admin/revoke. Nada de eso es visible hoy para nadie y no
+# debe entrar en este repo público. Dentro va también releases/, el archivo
+# histórico de los zips publicados en cada tienda.
+backend/
+
+# --- Sistema operativo / OneDrive ---
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# --- Copias de seguridad puntuales ---
+*.bak
+*.bak-*

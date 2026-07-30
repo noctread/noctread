@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NoctRead Reader — Night (mockup)</title>
+<style>
+  /* Night theme values copied verbatim from content/reader.js THEMES.night */
+  /* bg #14171f  fg #c9d1e0  muted #8893a8  bar #1d2330 */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; }
+  .wrap { position: fixed; inset: 0; overflow: hidden; background: #14171f; color: #c9d1e0; }
+  .bar { position: sticky; top: 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+         padding: 10px 16px; background: #1d2330; border-bottom: 1px solid rgba(0,0,0,.08); }
+  .bar button, .bar select { font: 13px system-ui, 'Segoe UI', sans-serif; cursor: pointer;
+         background: #14171f; color: #c9d1e0; border: 1px solid rgba(0,0,0,.15);
+         border-radius: 6px; padding: 5px 9px; }
+  .bar .spacer { flex: 1; }
+  .bar .close { font-weight: 700; }
+  .reader { max-width: 720px; margin: 0 auto; padding: 40px 24px 120px;
+            font-family: Georgia, 'Times New Roman', serif; font-size: 20px; line-height: 1.6; }
+  .reader h1.title { font-size: 1.7em; line-height: 1.25; margin: 0 0 .2em; }
+  .reader .byline { color: #8893a8; font-size: .8em; margin-bottom: 1.5em; }
+  .reader p { margin: 0 0 1em; }
+  .reader h2 { line-height: 1.3; margin: 1.4em 0 .5em; }
+  .reader a { color: inherit; text-decoration: underline; }
+  .reader img { max-width: 100%; height: auto; display: block; margin: 1em auto; width: 275px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <button>A−</button>
+      <button>A+</button>
+      <button>↕</button>
+      <button>↔</button>
+      <button>Aa</button>
+      <select><option>Paper</option><option>Sepia</option><option selected>Night</option></select>
+      <span class="spacer"></span>
+      <button class="close">✕ Close</button>
+    </div>
+    <div class="reader">
+      <h1 class="title">Espresso</h1>
+      <div class="byline">en.wikipedia.org</div>
+      <p>Espresso is a concentrated form of coffee produced by forcing hot water under high
+      pressure through finely ground coffee beans. Originating in Italy, espresso has become
+      one of the most popular coffee-brewing methods worldwide.</p>
+      <h2>Variables</h2>
+      <p><a href="#">[edit]</a> See also: <a href="#">Doppio</a>, <a href="#">Ristretto</a>, and <a href="#">Lungo</a></p>
+      <img src="espresso-crop.png" alt="A double ristretto served in two glasses">
+      <p>A double <a href="#">ristretto</a>, the first half of the espresso in the bottom glass,
+      the other half in the top glass.</p>
+      <p>The main variables in an espresso are the "size" and "length". This terminology is
+      standardized, but the precise sizes and proportions vary between roasters and regions.</p>
+    </div>
+  </div>
+</body>
+</html>

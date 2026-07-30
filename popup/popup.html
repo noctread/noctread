@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>NoctRead</title>
+</head>
+<body>
+  <header>
+    <img src="../icons/icon32.png" alt="" width="22" height="22">
+    <span class="brand">NoctRead</span>
+    <label class="switch master" data-i18n-title="popupToggleGlobal" title="Toggle globally">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="site">
+    <div class="site-host" id="host">this site</div>
+    <button id="toggleSite" class="site-btn">Toggle this site</button>
+  </section>
+
+  <button id="reader" class="reader-btn" data-i18n="popupReader">📖 Reading Mode</button>
+
+  <div id="trialBanner" class="trial-banner" hidden></div>
+
+  <section class="controls">
+    <p id="ctrlHint" class="ctrl-hint" data-i18n="popupCtrlHint" hidden>These sliders apply to Filter mode.</p>
+    <div class="row">
+      <label for="brightness"><span data-i18n="popupBrightness">Brightness</span> <span id="brightnessVal">100%</span></label>
+      <input type="range" id="brightness" min="50" max="150" step="1" value="100">
+    </div>
+    <div class="row">
+      <label for="contrast"><span data-i18n="popupContrast">Contrast</span> <span id="contrastVal">100%</span></label>
+      <input type="range" id="contrast" min="50" max="150" step="1" value="100">
+    </div>
+    <div class="row">
+      <label for="sepia"><span data-i18n="popupWarmth">Warmth</span> <span id="sepiaVal">0%</span></label>
+      <input type="range" id="sepia" min="0" max="100" step="1" value="0">
+    </div>
+    <div class="row">
+      <label for="grayscale"><span data-i18n="popupGrayscale">Grayscale</span> <span id="grayscaleVal">0%</span></label>
+      <input type="range" id="grayscale" min="0" max="100" step="1" value="0">
+    </div>
+  </section>
+
+  <footer>
+    <button id="reset" class="link" data-i18n="popupReset">Reset</button>
+    <a href="#" id="openOptions" class="link" data-i18n="popupMoreSettings">More settings</a>
+  </footer>
+
+  <script src="../i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

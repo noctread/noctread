@@ -1,0 +1,29 @@
+Copyright (c) 2026 NoctRead. All rights reserved.
+
+This source code is published for transparency: NoctRead is a browser extension
+that runs on the pages you visit, and anyone should be able to read exactly what
+it does. Publication is not a grant of rights.
+
+You MAY:
+  - read, audit and study this code;
+  - build it locally and load it unpacked in your own browser for personal use
+    or security review;
+  - quote short excerpts with attribution, for discussion or review.
+
+You MAY NOT, without prior written permission:
+  - redistribute this code or any derivative of it, in source or packaged form;
+  - publish it, or anything derived from it, to the Chrome Web Store, Microsoft
+    Edge Add-ons, or any other extension marketplace or distribution channel;
+  - use the NoctRead name, logo or store assets, which are not covered by any
+    permission above;
+  - remove, disable or circumvent the licensing checks, or distribute anything
+    that does so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Permission requests: contact@noctread.com

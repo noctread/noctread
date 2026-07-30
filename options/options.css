@@ -1,0 +1,27 @@
+:root {
+  --bg: #0f131c; --card: #181e2b; --text: #e8ecf4; --muted: #95a0b8;
+  --accent: #f0c462; --accent2: #6ea8fe; --line: #2a3146;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: "Segoe UI", Tahoma, sans-serif; padding: 24px; }
+main { max-width: 640px; margin: 0 auto; }
+h1 { display: flex; align-items: center; gap: 10px; font-size: 22px; margin-bottom: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+h2 { font-size: 15px; margin-bottom: 10px; }
+.hint { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+.line { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.line span { color: var(--muted); font-size: 13px; }
+.line span:first-child { flex: 1; color: var(--text); }
+input[type="time"] { background: #0f131c; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+.site-list { list-style: none; max-height: 240px; overflow: auto; margin-bottom: 12px; }
+.site-list li { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.site-list li .h { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.badge.on { background: rgba(110,168,254,.2); color: var(--accent2); }
+.badge.off { background: rgba(150,160,184,.2); color: var(--muted); }
+.btn { background: var(--accent2); color: #0b1220; border: 0; border-radius: 6px; padding: 7px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.btn.mini { padding: 3px 8px; font-size: 12px; background: #2a3146; color: var(--text); }
+.footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
