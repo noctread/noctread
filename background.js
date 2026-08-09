@@ -111,6 +111,59 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 });
 
+// --- One-click activation from noctread.com --------------------------------
+// Buying used to end in five manual steps: copy the key off /success, open the
+// extensions menu, find Options, find the Pro card, paste, click Activate. The
+// two middle ones lose people — nobody knows where an extension's options live.
+// `externally_connectable` in the manifest lets exactly one origin reach this
+// worker, so the purchase page (and the /activate link in the licence email) can
+// hand the key over directly.
+//
+// The page is NEVER trusted to grant Pro: it only supplies a string, and the key
+// is still validated against the licence server here, exactly as the Options page
+// does it. A hostile copy of the page can therefore only offer keys that are
+// already valid.
+const LICENSE_API = "https://noctread-licenses.noctread.workers.dev";
+const SITE_ORIGIN = "https://noctread.com";
+
+async function checkLicense(key) {
+  const r = await fetch(LICENSE_API + "/validate", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ key })
+  });
+  const data = await r.json().catch(() => ({}));
+  return !!(r.ok && data && data.ok);
+}
+
+chrome.runtime.onMessageExternal.addListener((msg, sender, sendResponse) => {
+  // The manifest already restricts the origin; re-check so a redirect or a
+  // subdomain can never widen it.
+  const from = String((sender && sender.url) || "");
+  if (from !== SITE_ORIGIN && !from.startsWith(SITE_ORIGIN + "/")) return false;
+
+  // Lets the page tell "not installed" from "installed but too old to activate",
+  // so it can show install buttons instead of a spinner that never resolves.
+  if (msg && msg.type === "noctread-ping") {
+    sendResponse({ ok: true, version: chrome.runtime.getManifest().version });
+    return false;
+  }
+
+  if (msg && msg.type === "noctread-activate" && typeof msg.key === "string") {
+    const key = msg.key.trim().toUpperCase().replace(/\s+/g, "");
+    checkLicense(key)
+      .then(async (valid) => {
+        if (!valid) { sendResponse({ ok: false, reason: "invalid" }); return; }
+        // Through updateCfg, not a bare write: it shares the queue with the
+        // shortcut toggles, so an activation cannot clobber a toggle mid-flight.
+        await updateCfg((cfg) => { cfg.pro = true; cfg.licenseKey = key; });
+        sendResponse({ ok: true });
+      })
+      .catch(() => sendResponse({ ok: false, reason: "network" }));
+    return true; // async response
+  }
+  return false;
+});
+
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId === "toggle-global") return toggleGlobal();
   if (info.menuItemId === "toggle-site" && tab && tab.url) return toggleSite(tab.url);

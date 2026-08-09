@@ -173,7 +173,10 @@ async function init() {
   $("clearSites").addEventListener("click", async () => { cfg.perSite = {}; await save(); renderSites(); });
 
   $("activateBtn").addEventListener("click", async () => {
-    const key = $("licenseKey").value.trim();
+    // Keys are uppercase and never contain spaces. A paste out of an email often
+    // carries a trailing space or a stray line break, and trim() alone let those
+    // through as "invalid key", which reads like the purchase failed.
+    const key = $("licenseKey").value.trim().toUpperCase().replace(/\s+/g, "");
     const msg = $("proMsg");
     if (!key) { msg.textContent = t("proMsgEnterKey"); return; }
     msg.textContent = t("proMsgChecking");

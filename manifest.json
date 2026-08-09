@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "NoctRead",
-  "version": "1.4.8",
+  "version": "1.4.9",
   "default_locale": "en",
   "description": "__MSG_extDesc__",
   "homepage_url": "https://noctread.com/",
@@ -27,6 +27,9 @@
   "options_page": "options/options.html",
   "permissions": ["storage", "contextMenus", "activeTab"],
   "host_permissions": ["<all_urls>"],
+  "externally_connectable": {
+    "matches": ["https://noctread.com/*"]
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
