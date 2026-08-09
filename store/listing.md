@@ -1,7 +1,17 @@
 # NoctRead — Edge Add-ons / Chrome Web Store listing
 
-Copy-paste ready. Keep the free v1 story simple: universal dark mode + reading mode,
-private, no data collected.
+Copy-paste ready.
+
+**Positioning, decided 2026-07-30:** lead with **one-time payment, no subscription,
+no account**. The dominant competitor moved to a $9.99 subscription and its users are
+actively looking for alternatives. Never name a competitor in the listing — the claim
+has to stand on NoctRead's own terms, and store policies dislike comparisons.
+
+**Privacy wording is deliberate.** Do NOT restore the old "makes no tracking network
+requests / everything stays on your device" phrasing. It was true of the free filter
+engine only. The dynamic engine re-requests the page's own stylesheets to read their
+colours, so an absolute claim is false. The wording below says what actually happens:
+no data collected, no analytics, nothing from your pages sent to us.
 
 ---
 
@@ -9,100 +19,131 @@ private, no data collected.
 NoctRead — Night Reader & Dark Mode
 
 ## Short description (≤132 chars)
-**EN:** Comfortable dark mode and a clean reading mode for every website. Lightweight, private, no data collected.
-**ES:** Modo oscuro cómodo y un modo lectura limpio para cualquier web. Ligero, privado y sin recolección de datos.
-**FR:** Mode sombre confortable et mode lecture épuré pour chaque site web. Léger, privé, aucune donnée collectée.
-**DE:** Komfortabler Dunkelmodus und ein klarer Lesemodus für jede Website. Leicht, privat, keine Datenerfassung.
-**PT-BR:** Modo escuro confortável e um modo de leitura limpo para qualquer site. Leve, privado e sem coleta de dados.
-**PT-PT:** Modo escuro confortável e um modo de leitura limpo para qualquer site. Leve, privado e sem recolha de dados.
+**EN:** Dark mode and Reading Mode for every website. One-time purchase, no subscription, no account, no tracking.
+**ES:** Modo oscuro y modo lectura para cualquier web. Pago único, sin suscripción, sin cuenta y sin rastreo.
+**FR:** Mode sombre et mode lecture pour tous les sites. Achat unique, sans abonnement, sans compte, sans suivi.
+**DE:** Dunkelmodus und Lesemodus für jede Website. Einmalkauf, kein Abo, kein Konto, kein Tracking.
+**PT-BR:** Modo escuro e modo leitura para qualquer site. Pagamento único, sem assinatura, sem conta e sem rastreio.
+**PT-PT:** Modo escuro e modo de leitura para qualquer site. Pagamento único, sem subscrição, sem conta e sem rastreio.
 
 ## Full description
+
 **EN:**
 NoctRead turns any website dark and easy on the eyes — instantly, on every site.
 
-• One-click dark mode for the whole web, with brightness, contrast, warmth and grayscale sliders.
+Pay once. No subscription, no account, no sign-in.
+
+• Universal dark mode, with brightness, contrast, warmth and grayscale controls.
 • Reading Mode (Alt+Shift+R): strips the clutter into a clean, typographic article view with Paper, Sepia and Night themes and adjustable size, spacing and column width.
+• Advanced engine: recolours each element from the site's own stylesheets instead of inverting the page, so colours and images stay recognisable. Included free for your first 15 days.
 • Smart: automatically skips sites that already ship their own dark theme, so it never turns a dark app light.
 • Per-site control, a night schedule, keyboard shortcuts and right-click toggles.
-• Syncs your preferences across your signed-in browsers.
+• Your preferences follow you across your signed-in browsers.
 
-Private by design: NoctRead collects nothing and makes no tracking network requests. Everything stays on your device or your browser's own sync.
+Privacy: NoctRead collects no data, contains no analytics and no trackers, and shows no ads. To recolour a page accurately, the advanced engine re-requests that page's own stylesheets — nothing from the pages you visit is ever sent to us.
+
+Free forever with the filter engine. The advanced engine is a one-time purchase, not a subscription.
 
 Shortcuts: Alt+Shift+D (global) · Alt+Shift+S (this site) · Alt+Shift+R (reading mode).
 
 **ES:**
 NoctRead oscurece cualquier web y la hace cómoda para la vista — al instante y en todos los sitios.
 
-• Modo oscuro de un clic para toda la web, con controles de brillo, contraste, calidez y escala de grises.
-• Modo Lectura (Alt+Shift+R): elimina el desorden y muestra el artículo en una vista tipográfica limpia con temas Papel, Sepia y Noche y tamaño, interlineado y ancho ajustables.
+Pagas una vez. Sin suscripción, sin cuenta y sin registrarte.
+
+• Modo oscuro universal, con controles de brillo, contraste, calidez y escala de grises.
+• Modo Lectura (Alt+Shift+R): elimina el desorden y muestra el artículo en una vista tipográfica limpia, con temas Papel, Sepia y Noche y tamaño, interlineado y ancho ajustables.
+• Motor avanzado: recolorea cada elemento a partir de los propios estilos de la web en lugar de invertir la página, así los colores y las imágenes siguen reconociéndose. Incluido gratis durante tus primeros 15 días.
 • Inteligente: omite automáticamente los sitios que ya traen su propio tema oscuro, para no volver claro lo que ya es oscuro.
 • Control por sitio, horario nocturno, atajos de teclado y menús contextuales.
-• Sincroniza tus preferencias entre tus navegadores.
+• Tus preferencias te acompañan entre los navegadores donde tengas sesión.
 
-Privado por diseño: NoctRead no recopila nada ni hace peticiones de rastreo. Todo se queda en tu dispositivo o en la sincronización de tu navegador.
+Privacidad: NoctRead no recopila ningún dato, no lleva analíticas ni rastreadores y no muestra anuncios. Para recolorear con precisión, el motor avanzado vuelve a pedir las hojas de estilo de la propia página — nunca enviamos nada del contenido de las webs que visitas.
+
+Gratis para siempre con el motor de filtro. El motor avanzado es un pago único, no una suscripción.
 
 Atajos: Alt+Shift+D (global) · Alt+Shift+S (este sitio) · Alt+Shift+R (modo lectura).
 
 **FR:**
 NoctRead rend n'importe quel site web sombre et reposant pour les yeux — instantanément, sur tous les sites.
 
-• Mode sombre en un clic pour tout le web, avec des curseurs de luminosité, de contraste, de chaleur et de niveaux de gris.
+Vous payez une fois. Sans abonnement, sans compte, sans inscription.
+
+• Mode sombre universel, avec des curseurs de luminosité, de contraste, de chaleur et de niveaux de gris.
 • Mode Lecture (Alt+Shift+R) : supprime le désordre et affiche l'article dans une vue typographique épurée, avec les thèmes Papier, Sépia et Nuit et une taille, un interligne et une largeur de colonne ajustables.
+• Moteur avancé : recolore chaque élément à partir des feuilles de style du site plutôt que d'inverser la page, afin que les couleurs et les images restent reconnaissables. Inclus gratuitement pendant vos 15 premiers jours.
 • Intelligent : ignore automatiquement les sites qui proposent déjà leur propre thème sombre, afin de ne jamais éclaircir une application déjà sombre.
 • Contrôle par site, programmation nocturne, raccourcis clavier et menus contextuels.
-• Synchronise vos préférences entre vos navigateurs connectés.
+• Vos préférences vous suivent sur les navigateurs où vous êtes connecté.
 
-Confidentiel par conception : NoctRead ne collecte rien et n'effectue aucune requête de suivi. Tout reste sur votre appareil ou dans la synchronisation de votre navigateur.
+Confidentialité : NoctRead ne collecte aucune donnée, ne contient ni analyses ni traceurs et n'affiche aucune publicité. Pour recolorer une page avec précision, le moteur avancé redemande les feuilles de style de cette page — rien du contenu des sites que vous visitez ne nous est jamais transmis.
+
+Gratuit pour toujours avec le moteur de filtre. Le moteur avancé est un achat unique, pas un abonnement.
 
 Raccourcis : Alt+Shift+D (global) · Alt+Shift+S (ce site) · Alt+Shift+R (mode lecture).
 
 **DE:**
 NoctRead macht jede Website dunkel und augenschonend — sofort und auf allen Seiten.
 
-• Dunkelmodus für das gesamte Web mit einem Klick, mit Reglern für Helligkeit, Kontrast, Wärme und Graustufen.
+Einmal bezahlen. Kein Abo, kein Konto, keine Anmeldung.
+
+• Universeller Dunkelmodus mit Reglern für Helligkeit, Kontrast, Wärme und Graustufen.
 • Lesemodus (Alt+Shift+R): entfernt überflüssige Elemente und zeigt den Artikel in einer klaren, typografischen Ansicht mit den Themes Papier, Sepia und Nacht sowie einstellbarer Schriftgröße, Zeilenhöhe und Spaltenbreite.
+• Fortgeschrittene Engine: färbt jedes Element anhand der Stylesheets der Website neu ein, statt die Seite zu invertieren — Farben und Bilder bleiben erkennbar. In den ersten 15 Tagen kostenlos enthalten.
 • Intelligent: überspringt automatisch Websites, die bereits ein eigenes dunkles Theme mitbringen, damit eine dunkle Anwendung nie hell wird.
 • Steuerung pro Website, Nachtzeitplan, Tastenkürzel und Kontextmenüs.
-• Synchronisiert Ihre Einstellungen zwischen Ihren angemeldeten Browsern.
+• Ihre Einstellungen begleiten Sie über Ihre angemeldeten Browser hinweg.
 
-Privat by Design: NoctRead sammelt nichts und sendet keine Tracking-Anfragen. Alles bleibt auf Ihrem Gerät oder in der Synchronisierung Ihres Browsers.
+Datenschutz: NoctRead erfasst keine Daten, enthält weder Analyse- noch Tracking-Werkzeuge und zeigt keine Werbung. Um eine Seite präzise umzufärben, fordert die fortgeschrittene Engine deren eigene Stylesheets erneut an — nichts aus den von Ihnen besuchten Seiten wird jemals an uns gesendet.
+
+Mit der Filter-Engine dauerhaft kostenlos. Die fortgeschrittene Engine ist ein einmaliger Kauf, kein Abo.
 
 Tastenkürzel: Alt+Shift+D (global) · Alt+Shift+S (diese Website) · Alt+Shift+R (Lesemodus).
 
 **PT-BR:**
 O NoctRead escurece qualquer site e o deixa confortável para os olhos — instantaneamente, em todos os sites.
 
-• Modo escuro com um clique para toda a web, com controles de brilho, contraste, temperatura de cor e escala de cinza.
+Você paga uma vez. Sem assinatura, sem conta, sem cadastro.
+
+• Modo escuro universal, com controles de brilho, contraste, temperatura de cor e escala de cinza.
 • Modo Leitura (Alt+Shift+R): remove a desordem e exibe o artigo em uma visualização tipográfica limpa, com temas Papel, Sépia e Noite e tamanho, espaçamento e largura de coluna ajustáveis.
+• Motor avançado: recolore cada elemento a partir das folhas de estilo do próprio site, em vez de inverter a página, então cores e imagens continuam reconhecíveis. Incluído gratuitamente nos seus primeiros 15 dias.
 • Inteligente: ignora automaticamente os sites que já vêm com seu próprio tema escuro, para nunca clarear o que já é escuro.
 • Controle por site, agendamento noturno, atalhos de teclado e menus de contexto.
-• Sincroniza suas preferências entre seus navegadores conectados.
+• Suas preferências acompanham você nos navegadores em que estiver conectado.
 
-Privado por design: o NoctRead não coleta nada e não faz requisições de rastreamento. Tudo permanece no seu dispositivo ou na sincronização do seu navegador.
+Privacidade: o NoctRead não coleta nenhum dado, não tem analytics nem rastreadores e não exibe anúncios. Para recolorir uma página com precisão, o motor avançado solicita novamente as folhas de estilo dessa própria página — nada do conteúdo dos sites que você visita é enviado para nós.
+
+Gratuito para sempre com o motor de filtro. O motor avançado é uma compra única, não uma assinatura.
 
 Atalhos: Alt+Shift+D (global) · Alt+Shift+S (este site) · Alt+Shift+R (modo leitura).
 
 **PT-PT:**
 O NoctRead escurece qualquer site e torna-o confortável para os olhos — instantaneamente, em todos os sites.
 
-• Modo escuro com um clique para toda a web, com controlos de brilho, contraste, temperatura de cor e escala de cinzentos.
+Paga uma vez. Sem subscrição, sem conta, sem registo.
+
+• Modo escuro universal, com controlos de brilho, contraste, temperatura de cor e escala de cinzentos.
 • Modo de Leitura (Alt+Shift+R): remove a desordem e apresenta o artigo numa vista tipográfica limpa, com temas Papel, Sépia e Noite e tamanho, espaçamento e largura de coluna ajustáveis.
+• Motor avançado: recolore cada elemento a partir das folhas de estilo do próprio site, em vez de inverter a página, para que as cores e as imagens continuem reconhecíveis. Incluído gratuitamente nos primeiros 15 dias.
 • Inteligente: ignora automaticamente os sites que já incluem o seu próprio tema escuro, para nunca clarear o que já é escuro.
 • Controlo por site, agendamento noturno, atalhos de teclado e menus de contexto.
-• Sincroniza as suas preferências entre os navegadores em que tem sessão iniciada.
+• As suas preferências acompanham-no nos navegadores em que tem sessão iniciada.
 
-Privado por conceção: o NoctRead não recolhe nada e não faz pedidos de rastreio. Tudo permanece no seu dispositivo ou na sincronização do seu navegador.
+Privacidade: o NoctRead não recolhe quaisquer dados, não tem análises nem rastreadores e não apresenta publicidade. Para recolorir uma página com precisão, o motor avançado pede novamente as folhas de estilo dessa mesma página — nada do conteúdo dos sites que visita nos é alguma vez enviado.
+
+Gratuito para sempre com o motor de filtro. O motor avançado é uma compra única, não uma subscrição.
 
 Atalhos: Alt+Shift+D (global) · Alt+Shift+S (este site) · Alt+Shift+R (modo de leitura).
 
-> Note: FR/DE/PT-BR are translations of the EN copy above, written for the Edge
-> listing on 2026-07-25. PT-PT added 2026-07-25 for the 1.4.7 package, which ships
-> `_locales/pt_PT` alongside `pt_BR` — Partner Center treats it as a separate
-> language and demands its own 250-char description. PT-PT is European Portuguese,
-> not a copy of PT-BR: `controlos`/`cinzentos`/`recolhe`/`pedidos de rastreio`
-> instead of `controles`/`cinza`/`coleta`/`requisições de rastreamento`.
+> Note: FR/DE/PT-BR are translations of the EN copy, written for the Edge listing on
+> 2026-07-25 and rewritten 2026-07-30 for the one-time-payment positioning and the
+> corrected privacy wording. PT-PT is European Portuguese, not a copy of PT-BR:
+> `controlos`/`cinzentos`/`recolhe`/`subscrição` instead of
+> `controles`/`cinza`/`coleta`/`assinatura`.
 > Partner Center wipes a language's listing when the package's locale code changes
 > (as happened when `pt` became `pt_BR`), so keep this copy here as the source of truth.
+> Partner Center also demands **250 characters minimum** per language.
 
 ---
 
@@ -127,6 +168,9 @@ Data use: **No data collected.** Declare "does not collect user data" and link t
 6. A code/docs site darkened, to show media (images/video) staying normal.
 
 Localize screenshot captions for en/es (and pt later per roadmap).
+
+**The before/after split is the strongest asset and it is not on the listing yet.**
+Shot 1 is the one that sells the product; put it first.
 
 ---
 
